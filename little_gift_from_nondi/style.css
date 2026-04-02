@@ -1,0 +1,183 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #87CEEB 0%, #E0F7FA 100%);
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: background 1s ease;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    padding: 30px; 
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 132, 255, 0.15); 
+    max-width: 600px; 
+    width: 95%;
+    z-index: 10;
+    animation: popIn 1s ease;
+    transition: all 0.5s ease; 
+}
+
+.title { 
+    font-family: 'Satisfy', cursive;
+    color: #0077b6; 
+    font-size: 2.5rem; 
+    margin-bottom: 10px; 
+}
+
+.subtitle { 
+    color: #555; 
+    font-size: 0.9rem; 
+    margin-bottom: 20px; 
+}
+
+.question { 
+    font-size: 1.4rem; 
+    color: #333; 
+    margin-bottom: 30px; 
+}
+
+button {
+    font-family: 'Comic Neue', cursive;
+    font-weight: 700;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+    margin: 10px;
+}
+
+#yes { background: linear-gradient(to right, #00b4db, #0083b0); color: white; }
+#no { background: #fff; color: #888; position: relative; }
+
+.cloud { 
+    background: #fff; 
+    width: 150px; 
+    height: 50px; 
+    border-radius: 50px; 
+    position: absolute; 
+    opacity: 0.8; 
+    z-index: 1; 
+}
+
+.cloud::after, .cloud::before { 
+    content: ''; 
+    position: absolute; 
+    background: inherit; 
+    border-radius: 50%; 
+}
+
+.cloud::after { 
+    width: 60px; 
+    height: 60px; 
+    top: -30px; 
+    left: 20px; 
+}
+
+.cloud::before { 
+    width: 70px; 
+    height: 70px; 
+    top: -40px; 
+    right: 20px; 
+}
+
+.cloud1 { top: 10%; left: -20%; animation: float 25s infinite linear; transform: scale(1.2); }
+.cloud2 { top: 30%; left: -10%; animation: float 35s infinite linear 2s; transform: scale(0.8); }
+.cloud3 { top: 70%; left: -15%; animation: float 20s infinite linear 5s; transform: scale(1.5); }
+.cloud4 { top: 85%; left: -25%; animation: float 40s infinite linear; }
+
+@keyframes float { from { left: -200px; } to { left: 110%; } }
+
+.leaf {
+    position: absolute;
+    font-size: 20px;
+    top: -50px; 
+    user-select: none;
+    z-index: 1;
+    animation: fall 8s infinite linear;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    0% {
+        top: -50px;
+        transform: translateX(0) rotate(0deg);
+    }
+    100% {
+        top: 110vh;
+        transform: translateX(100px); 
+    }
+}
+
+.floating-card {
+    animation: popIn 0.8s ease-out, floatCard 3s infinite ease-in-out;
+}
+
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.flower {
+    position: absolute;
+    font-size: 35px;
+    user-select: none;
+    z-index: 1;
+    animation: floatFlower 20s infinite linear;
+    right: -100px; 
+}
+
+.sunflower {
+    position: absolute;
+    font-size: 30px;
+    bottom: -50px; 
+    user-select: none;
+    z-index: 1;
+    animation: floatUp 10s infinite ease-in;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% {
+        bottom: -50px;
+        transform: translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% {
+        bottom: 110%;
+        transform: translateX(100px);
+        opacity: 0;
+    }
+}
+
+@keyframes floatFlower {
+    from { 
+        right: -100px; 
+        transform: rotate(0deg); 
+    }
+    to { 
+        right: 110%; 
+        transform: rotate(-360deg); 
+    }
+}
+
+@keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
